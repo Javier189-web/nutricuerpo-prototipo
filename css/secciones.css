@@ -1,0 +1,90 @@
+/* NutriCuerpo · Secciones que se repiten en varias páginas */
+
+/* Primera visita ---------------------------------------------------------- */
+.visita { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(40px, 8.0556vw, 140px); align-items: start; }
+.visita__fijo { position: sticky; top: 104px; }
+.visita__fijo .t2 { max-width: 10em; margin-bottom: clamp(28px, 3.0556vw, 48px); }
+.visita__circulo { position: relative; width: min(100%, 62.2222svh); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--bruma); }
+.visita__circulo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: circle(0 at 50% 50%); }
+.visita__circulo img.previa { clip-path: none; z-index: 1; }
+.visita__circulo img.activo { clip-path: circle(72% at 50% 50%); z-index: 2; transition: clip-path 1.1s var(--cruza); }
+.visita__pasos li { padding: clamp(40px, 8.8889svh, 100px) 0; border-top: 1px solid var(--linea); }
+.visita__pasos li:first-child { border-top: 0; padding-top: clamp(20px, 12svh, 130px); }
+.visita__pasos h3 { font-stretch: var(--a-media); color: var(--gris); transition: font-stretch .9s var(--sale), color .4s ease; }
+.visita__pasos p { margin-top: 18px; max-width: 34ch; font-size: var(--t-4); line-height: 1.5; }
+.visita__pasos .boton { margin-top: 30px; }
+.visita__pasos li.activo h3 { font-stretch: var(--a-ancha); color: var(--tinta); }
+
+/* Tienda ------------------------------------------------------------------- */
+.rt { padding-block: var(--aire) clamp(70px, 6.9444vw, 120px); background: #fff; }
+.rt__alto { display: grid; grid-template-columns: 8fr 4fr; gap: 32px 40px; align-items: end; margin-bottom: clamp(36px, 3.8889vw, 68px); }
+.rt__acc { display: flex; align-items: center; justify-content: space-between; margin-top: 24px; }
+.rt__flechas { display: flex; gap: 8px; }
+.rt__flechas .redondo { --t: 56px; background: var(--bruma); }
+@media (hover: hover) and (pointer: fine) { .rt__flechas .redondo:hover { background: var(--tinta); color: #fff; } }
+.riel { display: flex; gap: clamp(12px, 1.3889vw, 24px); overflow-x: auto; scrollbar-width: none; padding-inline: var(--m); scroll-padding-inline: var(--m); scroll-snap-type: x proximity; }
+.riel::-webkit-scrollbar { display: none; }
+.riel .prod { flex: 0 0 clamp(250px, 26.9444vw, 480px); scroll-snap-align: start; }
+.riel.arrastrando { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.riel.arrastrando a, .riel.arrastrando button { pointer-events: none; }
+
+/* Transformaciones ----------------------------------------------------------- */
+.tr { padding-block: var(--aire) clamp(56px, 5vw, 90px); background: var(--niebla); overflow: clip; }
+.tr__alto { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: clamp(36px, 3.8889vw, 64px); }
+.tr__pausa { --t: 56px; box-shadow: inset 0 0 0 1px currentColor; }
+.cinta { overflow: hidden; }
+.cinta__fila { display: flex; gap: clamp(12px, 1.3889vw, 24px); width: max-content; will-change: transform; }
+.cambio { position: relative; display: flex; width: clamp(260px, 28.8889vw, 520px); aspect-ratio: 1; background: linear-gradient(90deg, var(--a) 50%, var(--b) 50%); }
+.cambio::before { content: ""; position: absolute; left: 50%; top: 50%; width: 46%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); background: linear-gradient(90deg, var(--b) 50%, var(--a) 50%); }
+.cambio span { position: relative; flex: 1; padding: 16px 18px; font-weight: 500; color: var(--tinta); }
+.tr .nota { margin-top: 22px; color: var(--tinta); }
+
+/* Equipo y clínicas ------------------------------------------------------------ */
+.eq__foto { position: relative; height: clamp(480px, 96svh, 1100px); overflow: hidden; color: #fff; background: var(--pizarra); }
+.eq__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.eq__foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(16 26 26 / .8), rgb(16 26 26 / .3) 36%, rgb(16 26 26 / 0) 60%); }
+.eq__foto .t1 { position: absolute; z-index: 1; left: var(--m); right: var(--m); bottom: clamp(28px, 3.3333vw, 60px); max-width: 10em; }
+.eq__bajo { display: grid; grid-template-columns: 6fr 3fr 3fr; gap: 40px clamp(24px, 3.8889vw, 70px); padding-block: clamp(60px, 6.9444vw, 120px); }
+.eq__llama { display: grid; justify-items: start; align-content: space-between; gap: 30px; }
+.eq__llama .t3 { max-width: 17em; }
+.clinica { font-style: normal; }
+.clinica .t2 { margin-bottom: 14px; }
+.clinica p { margin-top: 4px; }
+
+/* Titular que respira: entra estrecho y se ensancha hasta su sitio */
+.con-js [data-respira] { opacity: 0; font-stretch: var(--a-estrecha); }
+.con-js [data-respira].visto { opacity: 1; font-stretch: var(--a-ancha); transition: font-stretch 1.3s var(--sale), opacity .5s ease; }
+.con-js .midiendo.midiendo.midiendo { font-stretch: var(--a-ancha); transition: none; } /* solo mientras se miden las líneas */
+.ln { white-space: nowrap; }
+
+/* Cursor de arrastre: el punto acompaña la mano */
+.cursor { position: fixed; left: 0; top: 0; z-index: 70; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; background: var(--senal); color: #fff; display: grid; place-items: center; font-size: 1rem; font-weight: 500; pointer-events: none; opacity: 0; }
+
+@media (max-width: 1023px) {
+  .rt__alto { grid-template-columns: 1fr; }
+  .eq__bajo { grid-template-columns: 1fr 1fr; }
+  .eq__llama { grid-column: 1 / -1; }
+}
+@media (max-width: 767px) {
+  .visita { grid-template-columns: 1fr; gap: 12px; overflow-x: clip; }
+  .visita__fijo { position: static; }
+  .visita__circulo { width: 77.9487vw; margin-left: auto; margin-right: -11.7949vw; }
+  .visita__pasos li { padding: 30px 0; }
+  .riel .prod { flex-basis: 70vw; }
+  /* el título ocupa todo el ancho: la pausa baja junto a la nota */
+  .tr { position: relative; }
+  .tr__pausa { --t: 48px; position: absolute; right: var(--m); bottom: clamp(56px, 5vw, 90px); }
+  .tr .nota { min-height: 48px; padding-right: calc(var(--m) + 72px); }
+  .cambio { width: 71.7949vw; }
+  .eq__foto { height: 77.9621svh; }
+  .eq__foto img { object-position: 46% 30%; }
+  .eq__bajo { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .con-js [data-respira] { opacity: 1; font-stretch: var(--a-ancha); }
+}
+
+/* Botón de pausa */
+.i-sigue { display: none; fill: currentColor; }
+[aria-pressed="true"] > svg .i-sigue { display: block; }
+[aria-pressed="true"] > svg .i-pausa { display: none; }
